@@ -32,13 +32,24 @@ by Ringtail Software (Toby Jaffey, MIT), built from upstream's main as of
   if too small). The move record still prints after the game, on the
   normal screen. Worth offering upstream.
 
+- **Windows console (since v0.0.0+20250117-av.2).** `build.zig.zon`
+  moves mibu from `b001662` (December 2024, POSIX only) to `c2d3719`
+  (March 2025, the merge of its Windows support, still Zig 0.14); Linux
+  and macOS build and draw as before. mibu there still has no timed key
+  read on Windows, leaves keys as console events instead of the escape
+  sequences it parses, and asks the input handle for the window size, so
+  `src/display.zig` covers those on Windows only: VT input and output
+  console modes (output mode restored on exit), the size from the output
+  handle, and a wait for a key with the game's timeout that drops key
+  releases and other console events before mibu reads the key.
+
 ## Packaging
 
 - `.github/workflows/release.yml` (new): av archives for Linux (static,
   x86-64 and ARM64) and macOS 11 and later (x86-64 and ARM64), all
   cross-compiled by Zig 0.14.0 on one runner, plus SHA256SUMS, and .deb,
-  .rpm, .apk and Arch packages. No Windows: the mibu terminal library is
-  POSIX only.
+  .rpm, .apk and Arch packages; Windows x64 and ARM64 (zip with
+  `zoridor.exe`) since v0.0.0+20250117-av.2.
 - `.github/workflows/build.yml` (removed): upstream's CI, which builds with
   Zig's development branch and deploys the web version to GitHub Pages.
 - `asciiverse/nfpm.yaml` (new): the system packages.

@@ -27,8 +27,8 @@
     // internet connectivity.
     .dependencies = .{
         .mibu = .{
-            .url = "git+https://github.com/xyaman/mibu.git#b001662c929e2719ee24be585a3120640f946337",
-            .hash = "1220d78664322b50e31a99cfb004b6fa60c43098d95abf7ec60a21ebeaf1c914edaf",
+            .url = "git+https://github.com/xyaman/mibu.git#c2d3719d5dcc1e5a723d3b06459c3b6275d2cef0",
+            .hash = "mibu-0.0.1-AAAAALeaAACO3biOK2LVMOOSdqi929IGmNGDUVOXfW8Z",
         },
         .yazap = .{
             .url = "git+https://github.com/prajwalch/yazap?ref=v0.6.3#71490491b8f1b0741218160b88cf0a87d2a941ce",
